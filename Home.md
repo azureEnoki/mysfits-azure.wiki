@@ -35,3 +35,48 @@ https://assetstore.unity.com/packages/tools/terrain/digger-pro-realtime-terrain-
   Logger.log("メールの送信が完了しました");
 }
 `
+
+### vba
+`
+'プログラム0｜変数設定の指定
+Option Explicit
+'プログラム1｜プログラム開始
+Sub SendMail1()
+    'プログラム2｜シート設定
+    Dim ws As Worksheet
+    Set ws = Worksheets("Sheet1")
+    'プログラム3｜Outlookアプリケーションを起動
+    Dim outlookObj As Outlook.Application
+    Set outlookObj = CreateObject("Outlook.Application")
+    'プログラム4｜Outlookメールを作成
+    Dim mymail As Outlook.MailItem
+    Set mymail = outlookObj.CreateItem(olMailItem)
+    'プログラム5｜メール情報を設定
+    mymail.BodyFormat = 3        'リッチテキストに変更
+    mymail.To = ws.Range("B2").Value   'To宛先
+    mymail.CC = ws.Range("C2").Value   'cc宛先
+    mymail.BCC = ws.Range("D2").Value  'bcc宛先
+    mymail.Subject = ws.Range("E2").Value     '件名
+    'プログラム6｜メール本文を設定
+    Dim mailbody As String, credit As String
+    mailbody = ws.Range("F2").Value
+    credit = ws.Range("G2").Value
+    mymail.Body = mailbody & vbCrLf & vbCrLf & credit
+    'プログラム7｜メールにファイルを添付
+    Dim attachedfile As String
+    attachedfile = ThisWorkbook.Path & "\" & ws.Range("B9").Value
+    If Not attachedfile = "" Then
+        'mymail.Attachments.Add Source:=attachedfile
+    End If
+    'プログラム8｜メール表示
+    mymail.Display     'メール表示(ここでは誤送信を防ぐために表示だけにして、メール送信はしない)
+    'プログラム9｜メール保存
+    'mymail.Save        '下書き保存
+    'プログラム10｜メール送信
+    mymail.Send
+    'プログラム11｜オブジェクト解放
+    Set outlookObj = Nothing
+    Set mymail = Nothing
+'プログラム12｜プログラム終了
+End Sub
+`
